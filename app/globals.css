@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cream: #fbf8ec;
+  --color-paper: #fffdf6;
+  --color-lime: #c9e44a;
+  --color-lime-soft: #eaf3b8;
+  --color-leaf: #1f3d22;
+  --color-leaf-soft: #4b6149;
+  --color-sambal: #d84a2b;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --shadow-soft: 0 18px 40px -18px rgb(60 80 20 / 0.28), 0 2px 6px rgb(60 80 20 / 0.06);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-leaf);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-leaf);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+.reveal {
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.reveal-2 { animation-delay: 0.1s; }
+.reveal-3 { animation-delay: 0.2s; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+.wa-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 rgb(37 211 102 / 0.5);
+  animation: ping 2.8s ease-out infinite;
+}
+@keyframes ping {
+  70%, 100% { box-shadow: 0 0 0 16px rgb(37 211 102 / 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal, .wa-pulse::after { animation: none; }
+}
